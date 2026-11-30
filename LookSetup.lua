@@ -25,6 +25,7 @@ local function Options()
             L.Koff("Remember the pools I fish", db, "poolLearn"),
             L.Koff("Only show them for a character that has Fishing", db, "poolNeedProf", pools),
             L.Koff("Icons on the world map", db, "poolMap", pools),
+            L.Koff("Fish guide box at the bottom right of the world map", db, "zoneInfo"),
             L.Koff("Icons on the minimap", db, "poolMini", pools),
             L.Koff("Show pool spawn points from ForeverDB.net", db, "poolSpawns", pools),
             L.Koff("Also show plain open-water spots (where players fished, not pools)", db, "poolOpen", pools),

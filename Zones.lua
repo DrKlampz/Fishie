@@ -163,3 +163,69 @@ drv:SetScript("OnUpdate", function(_, dt)
         if not ok and F.ReportError then F.ReportError("Zones", err) end
     elseif box then box:Hide() end
 end)
+
+-- ===== button on the WORLD MAP (not the minimap): click = pins on/off, right-click = guide box on/off =====
+do
+    local btn
+    local function redraw()
+        if F.Pools then F.Pools.Changed() pcall(F.Pools.RefreshWorld) pcall(F.Pools.RefreshMini) end
+    end
+    local function paint()
+        if not btn then return end
+        local pins, box = F.db.poolMap, F.db.zoneInfo
+        btn.icon:SetDesaturated(not pins)
+        btn.icon:SetAlpha(pins and 1 or 0.55)
+        btn.cross:SetShown(not pins)
+        btn.dot:SetShown(box and true or false)
+    end
+    local function build()
+        if btn or not WorldMapFrame then return end
+        local host = WorldMapFrame.ScrollContainer or WorldMapFrame
+        btn = CreateFrame("Button", "FishieMapToggle", WorldMapFrame)
+        btn:SetSize(26, 26)
+        btn:SetFrameStrata("TOOLTIP")
+        btn:SetFrameLevel(200)
+        WorldMapFrame.davidMapBtns = (WorldMapFrame.davidMapBtns or 0) + 1
+        btn:SetPoint("TOPRIGHT", host, "TOPRIGHT", -10 - (WorldMapFrame.davidMapBtns - 1) * 30, -10)
+        btn.bg = btn:CreateTexture(nil, "BACKGROUND")
+        btn.bg:SetAllPoints()
+        btn.bg:SetColorTexture(0, 0, 0, 0.6)
+        btn.icon = btn:CreateTexture(nil, "ARTWORK")
+        btn.icon:SetPoint("TOPLEFT", 2, -2)
+        btn.icon:SetPoint("BOTTOMRIGHT", -2, 2)
+        btn.icon:SetTexture("Interface\\Icons\\INV_Misc_Fish_02")
+        btn.cross = btn:CreateTexture(nil, "OVERLAY")
+        btn.cross:SetAllPoints()
+        btn.cross:SetTexture("Interface\\Buttons\\UI-GroupLoot-Pass-Up")
+        btn.dot = btn:CreateTexture(nil, "OVERLAY")
+        btn.dot:SetSize(6, 6)
+        btn.dot:SetPoint("BOTTOMRIGHT", -1, 1)
+        btn.dot:SetColorTexture(0.4, 1, 0.4, 1)
+        btn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        btn:SetScript("OnClick", function(_, which)
+            if which == "RightButton" then F.db.zoneInfo = not F.db.zoneInfo
+            else F.db.poolMap = not F.db.poolMap end
+            paint()
+            pcall(redraw)
+        end)
+        btn:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_BOTTOMLEFT")
+            GameTooltip:AddLine("Fishie")
+            GameTooltip:AddLine("Click: show or hide fishing pools and spots on this map (" .. (F.db.poolMap and "|cff55ff55shown|r" or "|cffff6060hidden|r") .. ")", 1, 1, 1)
+            GameTooltip:AddLine("Right-click: show or hide the fish guide box (bottom right) (" .. (F.db.zoneInfo and "|cff55ff55shown|r" or "|cffff6060hidden|r") .. ")", 1, 1, 1)
+            GameTooltip:Show()
+        end)
+        btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        paint()
+    end
+    local tt = 0
+    local drv = CreateFrame("Frame")
+    drv:SetScript("OnUpdate", function(_, dt)
+        tt = tt + dt
+        if tt < 0.5 then return end
+        tt = 0
+        if not F.db then return end
+        if not btn and WorldMapFrame then pcall(build) end
+        if btn then paint() end
+    end)
+end

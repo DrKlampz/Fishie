@@ -1,5 +1,10 @@
 # Fishie
 
+## v0.4.37
+
+- New: a button in the corner of the world map: click shows or hides the pool icons, right-click shows or hides the fish guide box
+- New: option to show or hide the fish guide box at the bottom right of the world map
+
 ## v0.4.36
 
 - New: the issue window (/issues) has a "Copy for Discord" button: it puts the issues in a message ready to paste into a Discord DM (add-ons cannot reach Discord themselves). Routine records such as a throttled auction house or a sound that played are filed under Notes, not counted as issues
