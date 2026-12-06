@@ -2,6 +2,7 @@
 
 ## v0.4.38
 
+- New: Shift+right-click the minimap button to turn the fishing pool icons on the minimap on or off, and Ctrl+right-click for the ones on the world map
 - New: 24 more corner pieces to choose from under Options and looks > Artwork > Corner pieces: Chinese fret, cloud and wave, Celtic knots, scrollwork, flourishes and geometric styles
 
 ## v0.4.37

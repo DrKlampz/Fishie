@@ -397,6 +397,18 @@ local function MakeMinimap()
     btn:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
     btn:SetScript("OnClick", function(_, b)
         GameTooltip:Hide()
+        if IsShiftKeyDown and IsShiftKeyDown() and b == "RightButton" then
+            F.db.poolMini = not F.db.poolMini
+            if F.Pools then F.Pools.Changed() pcall(F.Pools.RefreshMini) end
+            F.Print("Minimap pool icons " .. (F.db.poolMini and "shown." or "hidden."))
+            return
+        end
+        if IsControlKeyDown and IsControlKeyDown() and b == "RightButton" then
+            F.db.poolMap = not F.db.poolMap
+            if F.Pools then F.Pools.Changed() pcall(F.Pools.RefreshWorld) end
+            F.Print("World map pool icons " .. (F.db.poolMap and "shown." or "hidden."))
+            return
+        end
         if IsShiftKeyDown and IsShiftKeyDown() then
             F.db.showCounter = not F.db.showCounter
             if F.Counter then F.Counter.Apply() end
@@ -412,6 +424,8 @@ local function MakeMinimap()
         GameTooltip:AddLine("|cff33ccffFishie|r")
         GameTooltip:AddLine("Left-click: window", 0.9, 0.9, 0.9)
         GameTooltip:AddLine("Right-click: fishing outfit on/off", 0.9, 0.9, 0.9)
+        GameTooltip:AddLine("Shift+right-click: pool icons on the minimap on/off", 0.9, 0.9, 0.9)
+        GameTooltip:AddLine("Ctrl+right-click: pool icons on the world map on/off", 0.9, 0.9, 0.9)
         GameTooltip:AddLine("Alt-click: window looks", 0.9, 0.9, 0.9)
         GameTooltip:AddLine("Shift-click: catch counter on/off", 0.9, 0.9, 0.9)
         GameTooltip:AddLine("Drag: move this button", 0.6, 0.6, 0.6)
