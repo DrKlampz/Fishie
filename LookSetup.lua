@@ -67,7 +67,6 @@ end
 F.WinLook.Setup({
     options = Options,
     title = "Fishie",
-    syncDefault = false,
     media = "Interface\\AddOns\\Fishie\\Media\\",
     db = function() return FishieDB end,
     windows = {
