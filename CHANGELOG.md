@@ -1,5 +1,9 @@
 # Fishie
 
+## v0.4.39
+
+- New: the fish in the zone box on the world map are colour-coded so the list is easier to scan
+
 ## v0.4.38
 
 - Fixed: typing a color code in the color picker's box and pressing Apply gave an error on this client; it now sets the color
