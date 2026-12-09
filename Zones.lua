@@ -118,6 +118,20 @@ function F.ZoneDebug()
         tostring(id), tostring(n), tostring(n and G[n] ~= nil), tostring(F.db and F.db.zoneInfo), tostring(WorldMapFrame and WorldMapFrame:IsShown())))
 end
 
+
+-- colour-code the fish names so the list is easy to scan
+local FISH_CYCLE = { "7fd0f0", "9fe0c0", "f0d890", "d0b0f0", "f0a8a8" }
+local function colourFish(str)
+    local out, i = {}, 0
+    for item in (str .. ","):gmatch("%s*(.-)%s*,") do
+        if item ~= "" then
+            i = i + 1
+            out[#out + 1] = "|cff" .. FISH_CYCLE[(i - 1) % #FISH_CYCLE + 1] .. item .. "|r"
+        end
+    end
+    return table.concat(out, ", ")
+end
+
 local function refresh()
     if not (F.db and F.db.zoneInfo) then if box then box:Hide() end return end
     build()
@@ -136,7 +150,7 @@ local function refresh()
         local colour = (have and have >= skill) and "|cff55ff55" or (have and "|cffff9955" or "|cffffffff")
         lines[#lines + 1] = ("|cff6ab0f5Fishing skill for this zone:|r %s%d|r%s"):format(colour, skill, have and (" |cff9a9aa0(you have " .. have .. ")|r") or "")
     end
-    if guide then lines[#lines + 1] = "|cff6ab0f5Fish:|r " .. guide[3] end
+    if guide then lines[#lines + 1] = "|cff6ab0f5Fish:|r " .. colourFish(guide[3]) end
     if mine then lines[#lines + 1] = ("|cffffd140You gathered here (%d):|r %s"):format(total, mine) end
     box.body:SetText(table.concat(lines, "\n"))
     box:SetHeight(box.title:GetStringHeight() + box.body:GetStringHeight() + 18)
