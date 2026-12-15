@@ -25,3 +25,4 @@ PoolData.lua
 Pools.lua
 Counter.lua
 UI.lua
+VersionCheck.lua
