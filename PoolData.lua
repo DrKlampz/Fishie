@@ -1,6 +1,6 @@
--- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71346. Reuse requires this credit: see NOTICE.txt (GPL-3.0 section 7(b)).
+-- Data: ForeverDB.net (https://foreverdb.net), build 1.60.1.71542. Reuse requires this credit: see NOTICE.txt (GPL-3.0 section 7(b)).
 -- Data from ForeverDB.net (https://foreverdb.net), GPL-3.0 with an attribution term. Fishing pool spawn points only, copied from ForeverDB's
--- Data\Gather.lua (built 2026-12-17). c = Classic spawn points (CMaNGOS classic-db, GPL-3.0: may differ in Forever); f = points players saw in WoW Forever.
+-- Data\Gather.lua (built 2026-12-19). c = Classic spawn points (CMaNGOS classic-db, GPL-3.0: may differ in Forever); f = points players saw in WoW Forever.
 -- Points: 4 base-36 characters each (x then y, tenths of a percent).
 local ADDON_NAME, F = ...
 F.POOLS = {
@@ -28,7 +28,7 @@ F.POOLS = {
     } },
     [1416] = { skill = 225, k = {
       [41] = { c = "ixlpjakljtjk", f = "" },
-      [641] = { c = "", f = "2jfd4pen5nds8m8q8m9g" },
+      [641] = { c = "", f = "2jfd4pen5je06lcl7tbe8k9u8p909g2q9k7o9w3l9z6pad4oae5c" },
     } },
     [1417] = { skill = 225, k = {
       [641] = { c = "", f = "4qkd6se072er84ej84f3" },
@@ -37,7 +37,7 @@ F.POOLS = {
       [641] = { c = "", f = "ine4" },
     } },
     [1421] = { skill = 75, k = {
-      [641] = { c = "", f = "9351a06fag8hfs53gk9ogr4rhs99iwcg" },
+      [641] = { c = "", f = "9351a06fa274ag8hfs53gk9ogr4rhs99iwcg" },
     } },
     [1424] = { skill = 150, k = {
       [41] = { c = "fhfqfne5fydagq8vgt8fgw9hh58yhcbthkbbi4axir9uiu88iy5oj17b", f = "" },
@@ -83,7 +83,7 @@ F.POOLS = {
     } },
     [1440] = { skill = 150, k = {
       [41] = { c = "9qd79tcw9uf39yeva3euakdtaudab0elcfjjcxj1d2j9d7jsdhixdhjndlizeojwhljkhrj6krcoldcvltk6lyf8lyfnm0j7nnij", f = "" },
-      [641] = { c = "", f = "319e3d4g5lbu9hii9odaa1esb3enccf4cdjjcnd3dfjldmiyhjjjlwfllyj7" },
+      [641] = { c = "", f = "319e3d4g5lbu9hii9odaa1esb3enccf4cdjjcnd3dfjldmiyemjuhjjjkocmlwfllyj7" },
     } },
     [1441] = { skill = 225, k = {
       [641] = { c = "", f = "9c90" },
@@ -123,7 +123,7 @@ F.POOLS = {
       [641] = { c = "", f = "arg5b4h0b8fgbng5" },
     } },
     [1457] = { skill = 75, k = {
-      [641] = { c = "", f = "bscgd9fq" },
+      [641] = { c = "", f = "bscgcn6od9fq" },
     } },
     [1458] = { skill = 75, k = {
       [641] = { c = "", f = "g6j0igddinbfj1d3ko6tmj8u" },
@@ -132,7 +132,7 @@ F.POOLS = {
       [641] = { c = "", f = "d0dlf5lihdkz" },
     } },
     [2548] = { skill = 0, k = {
-      [641] = { c = "", f = "aze2c1f5dgefdllidmf0edknf0j5fnmjguajhalhjw9ikzi6lwdom9f1midvned4ng68nt73ohatp5bb" },
+      [641] = { c = "", f = "aze2c1f5dgefdllidmf0edknf0j5fnmjguajhalhj2n5jw9ikzi6lwdom9f1midvned4ng68nt73ohatp5bb" },
     } },
   },
 }

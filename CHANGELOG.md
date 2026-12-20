@@ -1,5 +1,9 @@
 # Fishie
 
+## v0.4.43
+
+- Updated: fishing pool points and zone fishing skills refreshed from the latest ForeverDB data (December 19): many more spots where players saw open-water pools.
+
 ## v0.4.42
 
 - Updated: fishing pool spawn points refreshed from the latest ForeverDB data (December 17), with more points that players saw in WoW Forever.
