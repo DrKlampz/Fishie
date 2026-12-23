@@ -1,5 +1,9 @@
 # Fishie
 
+## v0.4.44
+
+- Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever.
+
 ## v0.4.43
 
 - Updated: fishing pool points and zone fishing skills refreshed from the latest ForeverDB data (December 19): many more spots where players saw open-water pools.

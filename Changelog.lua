@@ -2,6 +2,7 @@
 local C = _G.AddonChangelog or {}
 _G.AddonChangelog = C
 C["Fishie"] = {
+    { v = "0.4.44", "Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever." },
     { v = "0.4.43", "Updated: fishing pool points and zone fishing skills refreshed from the latest ForeverDB data (December 19): many more spots where players saw open-water pools." },
     { v = "0.4.42", "Updated: fishing pool spawn points refreshed from the latest ForeverDB data (December 17), with more points that players saw in WoW Forever." },
     { v = "0.4.41", "New: Update check: each addon now tells you in chat, once, when a newer version is out. Players running it share their version with guildmates and group members, and anyone with an older copy is told. Nothing is sent to any website." },
@@ -13,5 +14,4 @@ C["Fishie"] = {
     { v = "0.4.35", "Changed: the Look options window is roomier, so the controls no longer crowd each other" },
     { v = "0.4.34", "New: crests for the window watermark. Pick one from the watermark/emblem list in the Look options: the Horde and Alliance crests, the Alliance lion, Kirin Tor, a Horde symbol, and a crest for every race (Human, Dwarf, Night Elf, Gnome, Draenei, Worgen, Orc, Troll, Tauren, Forsaken, Blood Elf, Goblin, Pandaren). The race and faction crests always show in their own colors" },
     { v = "0.4.33", "Updated the built-in fishing pool spawn points and zone fishing skills to the latest ForeverDB.net data (build of 2026-11-27). Everything Fishie uses from it is part of Fishie itself; it does not read or need any other add-on" },
-    { v = "0.4.32", "Fixed random things being logged while you were not fishing: loot from anything else (mobs, herbs, chests) within about 30 seconds of a cast was counted as a catch, and any other channeled spell ending counted as reeling in. Now only the game's own \"this is fishing loot\" counts, and only the fishing line ending starts a bag check" },
 }

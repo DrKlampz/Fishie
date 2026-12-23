@@ -8,10 +8,9 @@ local SLOTS = {}
 for i = 1, 19 do if i ~= 4 and i ~= 18 then SLOTS[#SLOTS + 1] = i end end   -- not shirt, not ammo
 G.SLOTS = SLOTS
 
--- Lures, best first. bonus = fishing skill added for 10 minutes.
+-- Lures, best first. bonus = fishing skill added (10 minutes, but the Aquadynamic Fish Attractor lasts 5).
 G.LURES = {
     { 6533, 100 },  -- Aquadynamic Fish Attractor
-    { 34861, 100 }, -- Sharpened Fish Hook
     { 7307, 75 },   -- Flesh Eating Worm
     { 6532, 75 },   -- Bright Baubles
     { 6811, 50 },   -- Aquadynamic Fish Lens
