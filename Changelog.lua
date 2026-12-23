@@ -2,7 +2,7 @@
 local C = _G.AddonChangelog or {}
 _G.AddonChangelog = C
 C["Fishie"] = {
-    { v = "0.4.44", "Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever." },
+    { v = "0.4.44", "Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever.", "Fixed: characters with two-part names (like Dr Flamel) are now handled in the update check, so you are never mistaken for someone else, and the issue report's Discord text shows your whole name." },
     { v = "0.4.43", "Updated: fishing pool points and zone fishing skills refreshed from the latest ForeverDB data (December 19): many more spots where players saw open-water pools." },
     { v = "0.4.42", "Updated: fishing pool spawn points refreshed from the latest ForeverDB data (December 17), with more points that players saw in WoW Forever." },
     { v = "0.4.41", "New: Update check: each addon now tells you in chat, once, when a newer version is out. Players running it share their version with guildmates and group members, and anyone with an older copy is told. Nothing is sent to any website." },

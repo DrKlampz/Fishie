@@ -3,6 +3,7 @@
 ## v0.4.44
 
 - Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever.
+- Fixed: characters with two-part names (like Dr Flamel) are now handled in the update check, so you are never mistaken for someone else, and the issue report's Discord text shows your whole name.
 
 ## v0.4.43
 
