@@ -1,5 +1,10 @@
 # Fishie
 
+## v0.4.45
+
+- New: two more looks, Gothic cathedral and Gothic crypt.
+- Changed: windows still on the old plain gold look now get the red Horde or blue Alliance faction look once, unless you picked a plain look yourself.
+
 ## v0.4.44
 
 - Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever.

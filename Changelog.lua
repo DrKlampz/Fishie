@@ -2,6 +2,7 @@
 local C = _G.AddonChangelog or {}
 _G.AddonChangelog = C
 C["Fishie"] = {
+    { v = "0.4.45", "New: two more looks, Gothic cathedral and Gothic crypt.", "Changed: windows still on the old plain gold look now get the red Horde or blue Alliance faction look once, unless you picked a plain look yourself." },
     { v = "0.4.44", "Fixed: removed the Sharpened Fish Hook from the lure list. It is an Outland item that does not exist in Forever.", "Fixed: characters with two-part names (like Dr Flamel) are now handled in the update check, so you are never mistaken for someone else, and the issue report's Discord text shows your whole name." },
     { v = "0.4.43", "Updated: fishing pool points and zone fishing skills refreshed from the latest ForeverDB data (December 19): many more spots where players saw open-water pools." },
     { v = "0.4.42", "Updated: fishing pool spawn points refreshed from the latest ForeverDB data (December 17), with more points that players saw in WoW Forever." },
@@ -13,5 +14,4 @@ C["Fishie"] = {
     { v = "0.4.36", "New: the issue window (/issues) has a \"Copy for Discord\" button: it puts the issues in a message ready to paste into a Discord DM (add-ons cannot reach Discord themselves). Routine records such as a throttled auction house or a sound that played are filed under Notes, not counted as issues" },
     { v = "0.4.35", "Changed: the Look options window is roomier, so the controls no longer crowd each other" },
     { v = "0.4.34", "New: crests for the window watermark. Pick one from the watermark/emblem list in the Look options: the Horde and Alliance crests, the Alliance lion, Kirin Tor, a Horde symbol, and a crest for every race (Human, Dwarf, Night Elf, Gnome, Draenei, Worgen, Orc, Troll, Tauren, Forsaken, Blood Elf, Goblin, Pandaren). The race and faction crests always show in their own colors" },
-    { v = "0.4.33", "Updated the built-in fishing pool spawn points and zone fishing skills to the latest ForeverDB.net data (build of 2026-11-27). Everything Fishie uses from it is part of Fishie itself; it does not read or need any other add-on" },
 }

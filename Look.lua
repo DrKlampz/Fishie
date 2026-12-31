@@ -2,6 +2,7 @@
 -- Each window can get its own colors, background texture, opacity, border, fonts, scale and more,
 -- from a small options window (slash command given in Setup). Nothing changes until a window's
 -- "Use a custom look" box is ticked, and unticking it puts the original look back.
+local function Forbidden(o) return not o or (o.IsForbidden and o:IsForbidden()) end
 local ADDON_NAME, NS = ...
 if NS.WinLook then return end
 local Look = {}
@@ -64,6 +65,10 @@ local PRESETS = {
                  look = { edgeArt = "beads", banner = "none", divider = "flourish", watermark = "laurel", bgStyle = "damask", cornerArt = "filigree", crest = "crown", edgeFx = "double", flair = "royal", depth = 0.35, bgNoTint = false, texScale = 1 } },
     dragon   = { name = "Dragonscale (art)",    bg = { 0.10, 0.36, 0.30 }, edge = { 0.45, 0.98, 0.72 },
                  look = { edgeArt = "chain", banner = "gem", divider = "diamond", watermark = "star", bgStyle = "scales", cornerArt = "plate", crest = "wings", edgeFx = "glow", flair = "gilded", depth = 0.4, bgNoTint = false, texScale = 1.2 } },
+    gothic   = { name = "Gothic cathedral (art)", bg = { 0.07, 0.04, 0.06 }, edge = { 0.72, 0.16, 0.22 },
+                 look = { bgStyle = "damask", cornerArt = "spike", crest = "wings", edgeArt = "spikes", banner = "plaque", divider = "diamond", watermark = "rings", edgeFx = "double", flair = "none", depth = 0.5, bgNoTint = false, texScale = 1 } },
+    gothic2  = { name = "Gothic crypt (art)", bg = { 0.06, 0.06, 0.08 }, edge = { 0.70, 0.70, 0.78 },
+                 look = { bgStyle = "stone", cornerArt = "spike", crest = "skull", edgeArt = "chain", banner = "plaque", divider = "beads", watermark = "star", edgeFx = "bevel", flair = "none", depth = 0.5, bgNoTint = false, texScale = 1 } },
     myclass  = { name = "My class (automatic art)", bg = { 0.05, 0.05, 0.07 }, edge = { 0.88, 0.69, 0.29 }, dyn = true },
     alliance = { name = "Blue and gold kingdom (art)", bg = { 0.12, 0.20, 0.45 }, edge = { 0.96, 0.82, 0.38 },
                  look = { bgStyle = "marble", cornerArt = "filigree", crest = "gem", edgeArt = "beads", banner = "plaque", divider = "flourish", watermark = "shield", edgeFx = "bevel", flair = "royal", depth = 0.4, bgNoTint = false, texScale = 1 } },
@@ -250,7 +255,7 @@ local PRESETS = {
                  look = { edgeArt = "rope", banner = "plaque", divider = "beads", watermark = "compass", bgStyle = "wood", cornerArt = "filigree", crest = "none", edgeFx = "bevel", flair = "gilded", depth = 0.4, bgNoTint = false, texScale = 1 } },
 }
 local PRESET_ORDER = { "gold", "midnight", "slate", "forest", "crimson", "ember", "void", "frost", "mono", "light",
-    "arcane", "forge", "glade", "tome", "runestone", "court", "dragon", "oak",
+    "arcane", "forge", "glade", "tome", "runestone", "court", "dragon", "oak", "gothic", "gothic2",
     "myclass", "myspec", "alliance", "horde", "violet", "fallen", "alliance2", "alliance3", "alliance4", "horde2", "horde3", "horde4", "violet2", "violet3", "violet4", "fallen2", "fallen3", "fallen4", "grove", "plague",
     "c_warrior", "c_paladin", "c_hunter", "c_rogue", "c_priest", "c_shaman", "c_mage", "c_warlock", "c_druid",
     "s_warrior_1", "s_warrior_2", "s_warrior_3", "s_paladin_1", "s_paladin_2", "s_paladin_3", "s_hunter_1", "s_hunter_2", "s_hunter_3", "s_rogue_1", "s_rogue_2", "s_rogue_3", "s_priest_1", "s_priest_2", "s_priest_3", "s_shaman_1", "s_shaman_2", "s_shaman_3", "s_mage_1", "s_mage_2", "s_mage_3", "s_warlock_1", "s_warlock_2", "s_warlock_3", "s_druid_1", "s_druid_2", "s_druid_3",
@@ -477,6 +482,8 @@ local function BaseDefaults()
     }
 end
 
+Look.FactionDefaults, Look.BaseDefaults = Defaults, BaseDefaults
+
 local function Copy(v)
     if type(v) ~= "table" then return v end
     local t = {}
@@ -597,6 +604,15 @@ local function Own(id)
         end
         if other and mineLook then for k, v in pairs(other) do if w[k] ~= nil and Same(w[k], v) and not Same(w[k], mineLook[k]) then w[k] = Copy(mineLook[k]) end end end
     end
+    -- once: the faction look (red Horde / blue Alliance, glow, symbol, flourished corners) is the out-of-the-box look; windows
+    -- saved with the old plain gold look get it, unless the player picked one of the plain looks in the welcome guide
+    if not w.facFix4 then
+        w.facFix4 = true
+        local sdb = cfg and cfg.db and cfg.db()
+        local lc = sdb and sdb.lookChosen
+        local mine = FactionLook()
+        if mine and lc ~= "dark" and lc ~= "light" and lc ~= "neutral" then for k, v in pairs(mine) do w[k] = Copy(v) end L.shareStamp = (_G.time and _G.time()) or 1 L.sharePending = true end   -- newest change wins, so the other add-ons take it
+    end
     -- once: an invisible close button was never a choice anyone meant to make; show the plain X
     if not w.closeFix then w.closeFix = true if w.closeStyle == "none" then w.closeStyle = "plain" end end
     local d = Defaults()
@@ -668,7 +684,17 @@ local function Strip(frame, spec, on)
         for _, g in ipairs(spec.hideGlobals or {}) do Fade(_G[g]) end
         if spec.regions and frame.GetRegions then
             for _, r in ipairs({ frame:GetRegions() }) do
-                if r.GetObjectType and r:GetObjectType() == "Texture" and r ~= frame.lookHdr then Fade(r) end
+                if not Forbidden(r) and r.GetObjectType and r:GetObjectType() == "Texture" and r ~= frame.lookHdr then
+                    -- the flight master's map picture is a big texture of the frame itself: keep it
+                    local keep = false
+                    if spec.keepMap then
+                        local nm = r.GetName and r:GetName() or ""
+                        local okw, w = pcall(r.GetWidth, r)
+                        local okh, h = pcall(r.GetHeight, r)
+                        keep = (nm:find("Map") ~= nil) or (okw and okh and type(w) == "number" and type(h) == "number" and w > 250 and h > 250)
+                    end
+                    if not keep then Fade(r) end
+                end
             end
         end
     else
@@ -702,18 +728,19 @@ local function EnsureBg(frame, spec)
     return bg
 end
 
+
 local function WalkFonts(obj, fn, depth)
     depth = depth or 0
-    if depth > 7 then return end
+    if depth > 7 or Forbidden(obj) then return end
     if obj.GetRegions then
         for _, r in ipairs({ obj:GetRegions() }) do
-            if r.GetObjectType and r:GetObjectType() == "FontString" then fn(r) end
+            if not Forbidden(r) and r.GetObjectType and r:GetObjectType() == "FontString" then fn(r) end
         end
     end
     if obj.GetObjectType and obj:GetObjectType() == "EditBox" then fn(obj) end
     if obj.GetChildren then
         for _, c in ipairs({ obj:GetChildren() }) do
-            if c ~= obj.lookBg then WalkFonts(c, fn, depth + 1) end
+            if c ~= obj.lookBg and not Forbidden(c) then WalkFonts(c, fn, depth + 1) end
         end
     end
 end
@@ -744,7 +771,7 @@ end
 -- game buttons (the red "panel" buttons) wearing the window's button look
 local skinAll, skinSkip = false, nil   -- a window can ask for every labelled button to be skinned (the auction house's own pages)
 local function IsPanelButton(b)
-    if not (b.GetObjectType and b:GetObjectType() == "Button") then return false end
+    if Forbidden(b) or not (b.GetObjectType and b:GetObjectType() == "Button") then return false end
     if b.lookNoSkin or b.lookBtn == false then return false end
     if b.Left and b.Right then return true end
     if type(b.lookBtn) == "table" and b.lookBtn.on then return true end
@@ -856,7 +883,7 @@ local function WalkButtons(obj, fn, depth)
     depth = depth or 0
     if depth > 8 or not obj.GetChildren then return end
     for _, c in ipairs({ obj:GetChildren() }) do
-        if c ~= obj.lookBg and not (c.lookBtn and c.lookBtn.frame == c) then
+        if not Forbidden(c) and c ~= obj.lookBg and not (c.lookBtn and c.lookBtn.frame == c) then
             if IsPanelButton(c) then fn(c) end
             WalkButtons(c, fn, depth + 1)
         end
@@ -1075,7 +1102,7 @@ local function StyleClose(spec, frame, s, e)
         b = frame.lkClose
         if not b and frame.GetChildren then
             for _, ch in ipairs({ frame:GetChildren() }) do
-                if ch.GetObjectType and ch:GetObjectType() == "Button" and ch.GetNormalTexture then
+                if not Forbidden(ch) and ch.GetObjectType and ch:GetObjectType() == "Button" and ch.GetNormalTexture then
                     local nt = ch:GetNormalTexture()
                     local tp = nt and nt.GetTexture and nt:GetTexture()
                     if type(tp) == "string" and tp:lower():find("minimizebutton", 1, true) then b = ch frame.lkClose = ch break end
@@ -1699,6 +1726,12 @@ local function ShareCheck()
     local snap = ShareSnap()
     if not snap then return end
     local sig = ShareSig(snap)
+    if L.sharePending then
+        L.sharePending = nil
+        L.shareSig = sig
+        if ShareOn() then SharePush(snap, L.shareStamp or ((_G.time and _G.time()) or 1)) end
+        return
+    end
     if L.shareSig == nil then L.shareSig = sig L.shareStamp = L.shareStamp or 0 return end
     if sig == L.shareSig then return end
     L.shareSig = sig
